@@ -1,0 +1,59 @@
+name: Request a subdomain
+description: Don't want to make a PR? Fill this in and a maintainer will turn it into one.
+title: "Request: <name>.is-good-in.here"
+labels: ["subdomain-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Heads up: a PR is faster (see the README). This form works too, a maintainer just has to approve it first.
+        Whatever you put here is public.
+  - type: input
+    id: subdomain
+    attributes:
+      label: Subdomain
+      description: Just the name, lowercase. For `alice.is-good-in.here` type `alice`.
+      placeholder: alice
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Record type
+      description: Not sure? GitHub Pages / Vercel / Netlify = CNAME. Your own server = A. Just want it to forward somewhere = URL.
+      options:
+        - CNAME
+        - A
+        - AAAA
+        - URL
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Value
+      description: CNAME = one hostname (alice.github.io). A/AAAA = IP addresses, one per line. URL = the full link to redirect to.
+      placeholder: alice.github.io
+    validations:
+      required: true
+  - type: checkboxes
+    id: proxied
+    attributes:
+      label: Cloudflare proxy
+      options:
+        - label: Put it behind Cloudflare's proxy (only for A, AAAA, CNAME; leave off if you're not sure)
+  - type: input
+    id: email
+    attributes:
+      label: Email (optional, public)
+  - type: input
+    id: description
+    attributes:
+      label: What's it for? (optional)
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Rules
+      options:
+        - label: I read the [terms](../blob/main/TERMS.md). No phishing, malware, scams or illegal stuff.
+          required: true

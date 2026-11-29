@@ -1,0 +1,17 @@
+{
+  "name": "is-good-in-here",
+  "private": true,
+  "description": "Free subdomains on is-good-in.here, requested by pull request.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "validate": "node scripts/schema-check.js && node scripts/validate.js",
+    "test": "node tests/test.js",
+    "sync:dry": "node scripts/sync.js",
+    "sync": "node scripts/sync.js --apply"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "comment": "Labels nobody can register. Checked case-insensitively against the first label of every file (blog.alice -> alice, and blog itself).",
+  "names": [
+    "@", "*", "www", "mail", "email", "smtp", "imap", "pop", "pop3", "mx", "webmail",
+    "api", "admin", "administrator", "root", "sudo", "system", "staff", "mod", "mods", "moderator", "owner",
+    "ns", "ns1", "ns2", "ns3", "ns4", "dns", "ftp", "sftp", "ssh", "vpn", "proxy", "gateway",
+    "git", "github", "gitlab", "status", "support", "help", "docs", "dashboard", "panel", "console",
+    "login", "logout", "signin", "signup", "register", "auth", "oauth", "sso", "account", "accounts", "billing", "pay", "payment",
+    "security", "abuse", "postmaster", "webmaster", "hostmaster", "noreply", "no-reply",
+    "autoconfig", "autodiscover", "cdn", "static", "assets", "media", "files", "download", "downloads",
+    "localhost", "local", "test", "example", "invalid", "internal", "intranet",
+    "is", "good", "in", "here", "is-good-in", "c00lkiddtech", "c00lkidd", "official", "verify", "verification"
+  ]
+}

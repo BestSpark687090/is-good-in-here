@@ -1,0 +1,8 @@
+{
+  "comment": "Records for the root domain and www, managed by the maintainers (not by PRs). Off until the old Namecheap parking A record (@) and www CNAME are deleted in Cloudflare, because the sync never touches records it doesn't own.",
+  "enabled": false,
+  "records": {
+    "@": { "A": ["185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"], "proxied": false },
+    "www": { "CNAME": "c00lkiddtech.github.io", "proxied": false }
+  }
+}

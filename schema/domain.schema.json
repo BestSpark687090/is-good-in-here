@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://is-good-in.here/schema/domain.schema.json",
+  "title": "is-good-in.here subdomain",
+  "description": "One file per subdomain: domains/<name>.json. scripts/lib.js enforces the same rules plus a few extra ones (reserved names, public IPs only, CNAME can't mix with other records).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["owner", "records"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string", "maxLength": 200, "description": "What's on it (optional)." },
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["github"],
+      "properties": {
+        "github": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$", "description": "Your GitHub username. Only this account can change or delete the file." },
+        "email": { "type": "string", "format": "email", "description": "Optional, public. So we can reach you." },
+        "discord": { "type": "string", "maxLength": 64, "description": "Optional, public." }
+      }
+    },
+    "proxied": { "type": "boolean", "default": false, "description": "Put it behind Cloudflare's proxy (orange cloud). Only for A, AAAA and CNAME." },
+    "records": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "A": { "$ref": "#/$defs/ipv4list" },
+        "AAAA": { "$ref": "#/$defs/ipv6list" },
+        "CNAME": { "type": "string", "description": "One hostname, like alice.github.io." },
+        "TXT": { "oneOf": [{ "type": "string", "minLength": 1, "maxLength": 1024 }, { "type": "array", "maxItems": 10, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 1024 } }] },
+        "MX": {
+          "type": "array", "maxItems": 10,
+          "items": { "oneOf": [{ "type": "string" }, { "type": "object", "additionalProperties": false, "required": ["target"], "properties": { "target": { "type": "string" }, "priority": { "type": "integer", "minimum": 0, "maximum": 65535, "default": 10 } } }] }
+        },
+        "URL": { "type": "string", "format": "uri", "pattern": "^https?://", "description": "Redirect the whole subdomain to this link (301)." }
+      },
+      "allOf": [
+        { "if": { "required": ["CNAME"] }, "then": { "not": { "anyOf": [{ "required": ["A"] }, { "required": ["AAAA"] }, { "required": ["TXT"] }, { "required": ["MX"] }, { "required": ["URL"] }] } } },
+        { "if": { "required": ["URL"] }, "then": { "not": { "anyOf": [{ "required": ["A"] }, { "required": ["AAAA"] }, { "required": ["CNAME"] }] } } }
+      ]
+    }
+  },
+  "$defs": {
+    "ipv4list": { "oneOf": [{ "type": "string", "format": "ipv4" }, { "type": "array", "minItems": 1, "maxItems": 10, "uniqueItems": true, "items": { "type": "string", "format": "ipv4" } }] },
+    "ipv6list": { "oneOf": [{ "type": "string", "format": "ipv6" }, { "type": "array", "minItems": 1, "maxItems": 10, "uniqueItems": true, "items": { "type": "string", "format": "ipv6" } }] }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "maxDomainsPerUser": 5,
+  "maxRecordsPerType": 10,
+  "maxTxtLength": 1024,
+  "maxUrlRedirects": 10,
+  "comment": "maxUrlRedirects: Cloudflare's free plan allows 10 Single Redirect rules per zone; raise it if the zone is on a paid plan."
+}

@@ -1,0 +1,55 @@
+name: Issue request
+
+# For people who'd rather fill in a form than open a PR.
+# 1) When the form is opened, check it and comment with the result.
+# 2) When a maintainer adds the "approved" label, open a PR with the file. A maintainer merges it like any other PR.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  handle:
+    if: contains(github.event.issue.labels.*.name, 'subdomain-request')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read the form
+        id: form
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: node scripts/issue-to-file.js
+      - name: Comment with the result
+        if: github.event.action != 'labeled'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const body = fs.readFileSync("issue-result.md", "utf8");
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+      - name: Open a PR (maintainer approved)
+        if: github.event.action == 'labeled' && github.event.label.name == 'approved' && steps.form.outputs.ok == 'true'
+        uses: actions/github-script@v7
+        env:
+          LABEL: ${{ steps.form.outputs.label }}
+        with:
+          script: |
+            const fs = require("fs");
+            const label = process.env.LABEL;
+            const perm = await github.rest.repos.getCollaboratorPermissionLevel({ ...context.repo, username: context.actor });
+            if (!["admin", "maintain", "write"].includes(perm.data.permission)) { core.setFailed("Only maintainers can approve."); return; }
+            const content = fs.readFileSync(`domains/${label}.json`, "utf8");
+            const main = await github.rest.git.getRef({ ...context.repo, ref: "heads/main" });
+            const branch = `request/${label}-${context.issue.number}`;
+            await github.rest.git.createRef({ ...context.repo, ref: `refs/heads/${branch}`, sha: main.data.object.sha });
+            await github.rest.repos.createOrUpdateFileContents({ ...context.repo, branch, path: `domains/${label}.json`, message: `Register ${label}.is-good-in.here (closes #${context.issue.number})`, content: Buffer.from(content).toString("base64") });
+            const pr = await github.rest.pulls.create({ ...context.repo, head: branch, base: "main", title: `Register ${label}.is-good-in.here`, body: `From issue #${context.issue.number} by @${context.payload.issue.user.login}.\n\nCloses #${context.issue.number}` });
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body: `Approved! PR: ${pr.data.html_url}. It goes live a minute or two after it's merged.` });
