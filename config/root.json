@@ -1,8 +1,18 @@
 {
-  "comment": "Records for the root domain and www, managed by the maintainers (not by PRs). Off until the old Namecheap parking A record (@) and www CNAME are deleted in Cloudflare, because the sync never touches records it doesn't own.",
-  "enabled": false,
+  "comment": "Reference for the root and www records (the landing page on GitHub Pages). Add these by hand in Cloudflare after the old Namecheap parking records (A @ and CNAME www) are gone. Then in the repo's Settings \u2192 Pages set the custom domain to is-good-in.here.",
   "records": {
-    "@": { "A": ["185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"], "proxied": false },
-    "www": { "CNAME": "c00lkiddtech.github.io", "proxied": false }
+    "@": {
+      "A": [
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153"
+      ],
+      "proxied": false
+    },
+    "www": {
+      "CNAME": "c00lkiddtech.github.io",
+      "proxied": false
+    }
   }
 }

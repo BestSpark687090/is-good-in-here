@@ -52,4 +52,4 @@ jobs:
             await github.rest.git.createRef({ ...context.repo, ref: `refs/heads/${branch}`, sha: main.data.object.sha });
             await github.rest.repos.createOrUpdateFileContents({ ...context.repo, branch, path: `domains/${label}.json`, message: `Register ${label}.is-good-in.here (closes #${context.issue.number})`, content: Buffer.from(content).toString("base64") });
             const pr = await github.rest.pulls.create({ ...context.repo, head: branch, base: "main", title: `Register ${label}.is-good-in.here`, body: `From issue #${context.issue.number} by @${context.payload.issue.user.login}.\n\nCloses #${context.issue.number}` });
-            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body: `Approved! PR: ${pr.data.html_url}. It goes live a minute or two after it's merged.` });
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body: `Approved! PR: ${pr.data.html_url}. After it's merged, a maintainer will add the DNS record. It can take a bit to go live.` });

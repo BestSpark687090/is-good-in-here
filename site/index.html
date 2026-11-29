@@ -1,125 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>is-good-in.here · free subdomains</title>
-<meta name="description" content="Get a free yourname.is-good-in.here subdomain with one pull request." />
-<meta name="theme-color" content="#0a1220" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>is-good-in.here - free subdomains</title>
+<meta name="description" content="Free yourname.is-good-in.here subdomains. Fork the repo, add a JSON file, open a pull request." />
+<meta name="theme-color" content="#121218" />
 <meta property="og:title" content="is-good-in.here" />
-<meta property="og:description" content="Free subdomains. One pull request. yourname.is-good-in.here" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%235b9fff'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Verdana'%3E%E2%9C%93%3C/text%3E%3C/svg%3E" />
+<meta property="og:description" content="Free yourname.is-good-in.here subdomains, requested by pull request." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121218'/%3E%3Ctext x='32' y='44' font-size='28' text-anchor='middle' fill='%238b7cf7' font-family='monospace'%3Eih%3C/text%3E%3C/svg%3E" />
 <style>
-  :root {
-    --bg: #0a1220; --text: #e8f2ff; --muted: #a8c4e8; --accent: #5b9fff; --accent2: #9ec8ff;
-    --accent-rgb: 91, 159, 255; --panel-rgb: 26, 36, 56; --ice-rgb: 200, 220, 255;
-    --glass-bg: rgba(var(--panel-rgb), 0.42); --glass-border: rgba(var(--ice-rgb), 0.28);
-    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), 0 2px 10px rgba(var(--accent-rgb), 0.14);
-    --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
-    --glass-blur: blur(22px) saturate(165%);
-  }
   * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    min-height: 100vh; color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.5;
-    background: radial-gradient(1100px 600px at 10% -10%, rgba(var(--accent-rgb), 0.25), transparent 60%),
-                radial-gradient(900px 500px at 110% 20%, rgba(158, 200, 255, 0.12), transparent 60%), var(--bg);
+  html, body {
+    margin: 0;
+    background: #121218;
+    color: #d8d4ea;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.65;
   }
-  .wrap { max-width: 880px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) 18px 48px; }
-  .glass { background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow), var(--glass-inset);
-    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-radius: 24px; corner-shape: squircle; }
-  .hero { padding: 34px 28px; text-align: center; }
-  .hero h1 { margin: 0 0 6px; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -0.03em; }
-  .hero h1 span { color: var(--accent2); }
-  .hero p { margin: 0 auto 22px; max-width: 520px; color: var(--muted); font-size: 1.05rem; }
-  .check { display: flex; gap: 10px; max-width: 520px; margin: 0 auto; }
-  .field { flex: 1; display: flex; align-items: center; min-width: 0; padding: 0 14px; border-radius: 16px; corner-shape: squircle;
-    background: rgba(8, 14, 26, 0.55); border: 1px solid rgba(var(--ice-rgb), 0.22); }
-  .field input { flex: 1; min-width: 0; padding: 13px 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 1rem; }
-  .field small { color: var(--muted); white-space: nowrap; }
-  .btn { font: inherit; font-weight: 650; color: var(--text); text-decoration: none; cursor: pointer; padding: 12px 18px; border-radius: 16px; corner-shape: squircle;
-    background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.55), rgba(var(--accent-rgb), 0.28)); border: 1px solid rgba(var(--ice-rgb), 0.38);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 18px rgba(var(--accent-rgb), 0.28); transition: transform .18s cubic-bezier(.3,1.6,.5,1), filter .15s; white-space: nowrap; }
-  .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
-  .btn:active { transform: scale(.95, .9); }
-  .result { min-height: 1.5em; margin-top: 12px; font-weight: 600; }
-  .result.ok { color: #3ddc84; } .result.no { color: #ff8f9b; }
-  h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 34px 6px 12px; }
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .step { padding: 18px; }
-  .step b { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-bottom: 8px; border-radius: 10px; background: rgba(var(--accent-rgb), 0.3); }
-  .step p { margin: 4px 0 0; color: var(--muted); font-size: 0.93rem; }
-  pre { margin: 0; padding: 18px; overflow-x: auto; font-size: 0.9rem; }
-  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; color: var(--accent2); }
-  .list { padding: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
-  .list a { display: block; padding: 9px 12px; border-radius: 12px; color: var(--text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .list a:hover { background: rgba(var(--accent-rgb), 0.18); }
-  .empty { padding: 16px; color: var(--muted); }
-  footer { margin-top: 34px; text-align: center; color: var(--muted); font-size: 0.88rem; }
-  footer a { color: var(--accent2); }
-  @media (max-width: 520px) { .check { flex-direction: column; } .hero { padding: 26px 18px; } }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  body { padding: 20px; }
+  main {
+    max-width: 900px;
+    margin: 1em auto;
+    padding: 2em;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+  }
+  main p, main li, main h3, input, pre, code {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  }
+  h2 {
+    margin: 2rem 0 0.6rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #8b7cf7;
+    border-bottom: 2px solid #8b7cf7;
+    padding-bottom: 5px;
+  }
+  h2:first-child { margin-top: 0; }
+  h2 small { font-weight: 400; font-size: 0.85rem; color: #a8a3c4; }
+  h3 {
+    margin: 0 0 1.2em;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #d8d4ea;
+  }
+  main > p {
+    margin: 0 0 1em;
+    padding-left: 15px;
+    border-left: 3px solid #8b7cf7;
+  }
+  a { color: #8b7cf7; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  input {
+    display: block;
+    width: 100%;
+    margin: 0 0 1em;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 1.1rem;
+    color: inherit;
+    background: #1a1a22;
+    border: 1px solid #3a3650;
+    border-radius: 4px;
+  }
+  input:focus { outline: 2px solid #8b7cf7; outline-offset: 1px; }
+  input::placeholder { color: #a8a3c4; }
+  pre {
+    overflow-x: auto;
+    margin: 0 0 1em;
+    padding: 14px 16px;
+    background: #1a1a22;
+    border: 1px solid #3a3650;
+    border-radius: 4px;
+    font-size: 0.92rem;
+  }
+  code { font-family: inherit; }
+  ul { margin: 0 0 1em; padding-left: 1.4em; }
+  .hidden { display: none; }
+  .foot { margin-top: 2.5em; }
+  @media (max-width: 480px) {
+    body { padding: 0; }
+    main { margin: 0; border-radius: 0; }
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <section class="hero glass">
-    <h1>you<span>.is-good-in.here</span></h1>
-    <p>Free subdomains for your projects, portfolio or whatever. One pull request and it's yours.</p>
-    <form class="check" id="check" autocomplete="off">
-      <label class="field"><input id="name" placeholder="yourname" maxlength="63" aria-label="Name" spellcheck="false" /><small>.is-good-in.here</small></label>
-      <button class="btn" type="submit">Check</button>
-    </form>
-    <div class="result" id="result" aria-live="polite"></div>
-  </section>
+<main>
+  <h2>is-good-in.here</h2>
+  <h3>A free <code>yourname.is-good-in.here</code> subdomain, if you want one.</h3>
 
-  <h2>How it works</h2>
-  <div class="steps">
-    <div class="step glass"><b>1</b><div><strong>Fork the repo</strong></div><p>On GitHub, hit Fork on <a href="https://github.com/c00lkiddtech/is-good-in-here" style="color:var(--accent2)">c00lkiddtech/is-good-in-here</a>.</p></div>
-    <div class="step glass"><b>2</b><div><strong>Add your file</strong></div><p>Make <code>domains/yourname.json</code> with your GitHub username and where it should point.</p></div>
-    <div class="step glass"><b>3</b><div><strong>Open a PR</strong></div><p>The checks run on their own. Once it's merged, your name goes live in a couple minutes.</p></div>
-  </div>
+  <p>
+    To get one, visit the
+    <a href="https://github.com/c00lkiddtech/is-good-in-here">c00lkiddtech/is-good-in-here</a>
+    repo on GitHub and follow the steps below.
+  </p>
 
-  <h2>Example file</h2>
-  <pre class="glass"><code>{
+  <p>
+    Don't want to mess with a pull request?
+    <a href="https://github.com/c00lkiddtech/is-good-in-here/issues/new?template=register.yml">Fill out the issue form</a>
+    instead. A maintainer has to approve those, so it takes a bit longer.
+  </p>
+
+  <h2>Check subdomain availability</h2>
+  <p>Type a name below to see if it's free.</p>
+  <input id="search" type="text" maxlength="63" spellcheck="false" autocomplete="off" placeholder="yourname" aria-label="Subdomain" />
+  <p id="result" class="hidden" aria-live="polite"></p>
+
+  <h2>How to register</h2>
+  <p>
+    Fork the repo, add a file at <code>domains/yourname.json</code>, and open a pull request.
+    The checks run on their own. If they're green, a maintainer merges it, then adds the DNS record by hand.
+    It can take a bit to go live after that.
+  </p>
+  <p>Your file should look like this:</p>
+  <pre><code>{
   "owner": { "github": "yourname" },
   "records": { "CNAME": "yourname.github.io" }
 }</code></pre>
+  <p>More detail is in the <a href="https://github.com/c00lkiddtech/is-good-in-here/blob/main/CONTRIBUTING.md">contributing guide</a>.</p>
 
-  <h2>Taken so far <span id="count"></span></h2>
-  <div class="list glass" id="list"><div class="empty">Loading…</div></div>
+  <h2>Registered names <small id="count"></small></h2>
+  <ul id="list"><li>Loading…</li></ul>
 
-  <footer>
-    <a href="https://github.com/c00lkiddtech/is-good-in-here">GitHub</a> ·
-    <a href="https://github.com/c00lkiddtech/is-good-in-here/blob/main/TERMS.md">Terms</a> ·
-    <a href="https://github.com/c00lkiddtech/is-good-in-here/issues/new?labels=abuse&amp;title=Abuse%3A+">Report abuse</a> ·
-    made by <a href="https://c00lkiddtech.live">c00lkiddtech</a>
-  </footer>
+  <h2>Links</h2>
+  <ul>
+    <li><a href="https://github.com/c00lkiddtech/is-good-in-here">GitHub</a></li>
+    <li><a href="https://github.com/c00lkiddtech/is-good-in-here/blob/main/CONTRIBUTING.md">Contributing</a></li>
+    <li><a href="https://github.com/c00lkiddtech/is-good-in-here/blob/main/TERMS.md">Terms</a></li>
+    <li><a href="https://github.com/c00lkiddtech/is-good-in-here/issues/new?labels=abuse&amp;title=Abuse%3A+">Report abuse</a></li>
+  </ul>
+
+  <p class="foot">A project by <a href="https://c00lkiddtech.live">c00lkiddtech</a>.</p>
 </main>
 <script>
 (function () {
-  var RESERVED = [];
-  fetch("reserved.json").then(function (r) { return r.json(); }).then(function (d) { RESERVED = d.names; }).catch(function () {});
-  var taken = new Set();
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var reserved = [];
+  var taken = {};
+  var timer = null;
+  var result = document.getElementById("result");
+  var search = document.getElementById("search");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function hideResult() {
+    result.className = "hidden";
+    result.textContent = "";
+  }
+
+  function showResult(html) {
+    result.className = "";
+    result.innerHTML = html;
+  }
+
+  function check() {
+    var n = search.value.trim().toLowerCase().replace(/\.is-good-in\.here$/, "");
+    if (!n) { hideResult(); return; }
+    if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(n)) {
+      showResult("Only letters, numbers and dashes, and don't start or end with a dash.");
+      return;
+    }
+    if (reserved.indexOf(n) >= 0) {
+      showResult("That name is reserved, try another.");
+      return;
+    }
+    if (Object.prototype.hasOwnProperty.call(taken, n)) {
+      var owner = taken[n];
+      var msg = n + ".is-good-in.here is taken.";
+      if (owner) {
+        msg = "This subdomain is owned by <a href=\"https://github.com/" + esc(owner) + "\" target=\"_blank\" rel=\"noopener\">" + esc(owner) + "</a>.";
+      }
+      showResult(msg);
+      return;
+    }
+    showResult(esc(n) + ".is-good-in.here is available. <a href=\"https://github.com/c00lkiddtech/is-good-in-here/blob/main/CONTRIBUTING.md\">Here's how to register it</a>.");
+  }
+
+  fetch("reserved.json").then(function (r) { return r.json(); }).then(function (d) {
+    reserved = d.names || [];
+  }).catch(function () {});
+
   fetch("domains.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
     var list = document.getElementById("list");
-    document.getElementById("count").textContent = "(" + d.count + ")";
-    d.domains.forEach(function (x) { taken.add(x.name.split(".")[0]); });
-    list.innerHTML = d.domains.length ? d.domains.map(function (x) { return '<a href="https://' + esc(x.name) + '" target="_blank" rel="noopener">' + esc(x.name) + "</a>"; }).join("") : '<div class="empty">Nobody yet. Be first!</div>';
-  }).catch(function () { document.getElementById("list").innerHTML = '<div class="empty">Couldn\u2019t load the list.</div>'; });
-  document.getElementById("check").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var n = document.getElementById("name").value.trim().toLowerCase().replace(/\.is-good-in\.here$/, "");
-    var out = document.getElementById("result");
-    var msg, ok = false;
-    if (!n) msg = "Type a name first.";
-    else if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(n)) msg = "Only a-z, 0-9 and dashes (not at the start or end).";
-    else if (RESERVED.indexOf(n) >= 0) msg = n + " is reserved, try another.";
-    else if (taken.has(n)) msg = n + ".is-good-in.here is taken.";
-    else { ok = true; msg = n + ".is-good-in.here is free! Go grab it."; }
-    out.className = "result " + (ok ? "ok" : "no");
-    out.textContent = msg;
+    var count = document.getElementById("count");
+    if (d.count) count.textContent = "(" + d.count + ")";
+    (d.domains || []).forEach(function (x) {
+      taken[x.name.split(".")[0]] = x.owner || "";
+    });
+    if (!d.domains || !d.domains.length) {
+      list.innerHTML = "<li>None yet. You could be first.</li>";
+      return;
+    }
+    list.innerHTML = d.domains.map(function (x) {
+      return "<li><a href=\"https://" + esc(x.name) + "\" target=\"_blank\" rel=\"noopener\">" + esc(x.name) + "</a></li>";
+    }).join("");
+  }).catch(function () {
+    document.getElementById("list").innerHTML = "<li>Couldn't load the list.</li>";
+  });
+
+  search.addEventListener("input", function () {
+    clearTimeout(timer);
+    if (!search.value.trim()) { hideResult(); return; }
+    timer = setTimeout(check, 300);
+  });
+  search.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); check(); }
   });
 })();
 </script>

@@ -39,7 +39,7 @@ if (!errors.length) {
 }
 const ok = errors.length === 0;
 const md = ok
-  ? `Looks good! Here's the file it'll make:\n\n\`\`\`json\n${JSON.stringify(data, null, 2)}\n\`\`\`\n\nA maintainer will check it and add the \`approved\` label, then a PR opens on its own. **${label}.${DOMAIN}** goes live a minute or two after that's merged.`
+  ? `Looks good! Here's the file it'll make:\n\n\`\`\`json\n${JSON.stringify(data, null, 2)}\n\`\`\`\n\nA maintainer will check it and add the \`approved\` label, then a PR opens on its own. After that's merged, a maintainer adds the DNS record in Cloudflare. It can take a bit for **${label}.${DOMAIN}** to go live.`
   : `Couldn't use this yet:\n\n${errors.map((e) => `- ${e}`).join("\n")}\n\nEdit the issue to fix it and I'll check again.`;
 fs.writeFileSync("issue-result.md", md);
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `ok=${ok}\nlabel=${ok ? label : ""}\n`);

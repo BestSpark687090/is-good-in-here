@@ -6,9 +6,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "validate": "node scripts/schema-check.js && node scripts/validate.js",
-    "test": "node tests/test.js",
-    "sync:dry": "node scripts/sync.js",
-    "sync": "node scripts/sync.js --apply"
+    "test": "node tests/test.js"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

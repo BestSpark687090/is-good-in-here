@@ -31,45 +31,20 @@ PRs that change the scripts, workflows, site or docs are welcome too, but a main
 
 ### how a merge goes live
 
-1. a PR is merged into `main`
-2. **Deploy DNS** (`.github/workflows/deploy.yml`) runs `scripts/sync.js --apply`
-3. the sync reads every record in the Cloudflare zone and only creates, updates or deletes records whose comment starts with `igih:managed`. anything else in the zone is never touched
-4. if a name someone wants already has records the repo doesn't own, that name is skipped and the run is marked failed so you notice. nothing gets overwritten
-5. if a run would delete more than 25% of the managed records, it stops unless you run it with `--force`
-6. URL redirects use a proxied `AAAA 100::` record plus a Single Redirect rule with the description `igih:redirect <name>`. other redirect rules in the zone are kept as they are
+1. a PR is merged into `main` (the checks have to be green)
+2. a maintainer adds the DNS record by hand in the Cloudflare dashboard for `is-good-in.here`, matching the file in `domains/`
+3. it can take a bit for the name to actually resolve everywhere
 
-### secrets (Settings → Secrets and variables → Actions)
-
-| secret | value |
-| --- | --- |
-| `CLOUDFLARE_API_TOKEN` | a token scoped to **this zone only** (see below) |
-| `ZONE_ID` | the zone id for `is-good-in.here` (Cloudflare dashboard → the domain → Overview, right side) |
-
-both live in the `production` environment used by the deploy job. you can require a reviewer on that environment if you want a second click before DNS changes.
-
-**the token** (My Profile → API Tokens → Create Token → Custom token):
-
-- Permissions: `Zone` · `DNS` · `Edit`, plus `Zone` · `Single Redirect` · `Edit` (only needed for `URL` records)
-- Zone Resources: `Include` · `Specific zone` · `is-good-in.here`
-- nothing else. no account permissions, no other zones
-
-### running the sync by hand
-
-```sh
-CLOUDFLARE_API_TOKEN=... ZONE_ID=... node scripts/sync.js          # dry run, prints the plan
-CLOUDFLARE_API_TOKEN=... ZONE_ID=... node scripts/sync.js --apply  # actually do it
-```
-
-or run **Deploy DNS** from the Actions tab with "Dry run" ticked.
+for a `URL` record, add a proxied `AAAA 100::` record plus a Single Redirect rule. Cloudflare's free plan only allows a handful of those, so prefer CNAME when you can. `config/limits.json` has the cap the checks use.
 
 ### the root domain
 
-`config/root.json` holds the `@` and `www` records (the landing page on GitHub Pages). it's off until the old Namecheap parking records (`A @` and `CNAME www`) are deleted in Cloudflare, since the sync won't touch records it doesn't own. then set `"enabled": true`, and in the repo's Settings → Pages set the custom domain to `is-good-in.here`.
+`config/root.json` is a reference for the `@` and `www` records (the landing page on GitHub Pages). add those by hand in Cloudflare after deleting the old Namecheap parking records (`A @` and `CNAME www`). then in the repo's Settings → Pages set the custom domain to `is-good-in.here`.
 
 ### issue requests
 
-the form adds the `subdomain-request` label. the bot checks it and comments. add the `approved` label and it opens a PR for you. PRs opened by the bot don't trigger the checks on their own (GitHub rule), so give it a quick look and merge.
+the form adds the `subdomain-request` label. the bot checks it and comments. add the `approved` label and it opens a PR for you. PRs opened by the bot don't trigger the checks on their own (GitHub rule), so give it a quick look and merge. after the merge, add the DNS record by hand like any other request.
 
 ### abuse
 
-delete the file in a PR (maintainers skip the owner check) and merge. the record is gone within a couple minutes. for anything urgent, delete the record in Cloudflare too.
+delete the file in a PR (maintainers skip the owner check) and merge, then delete the record in Cloudflare too.

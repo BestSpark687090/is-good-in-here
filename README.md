@@ -22,7 +22,7 @@ point it at your GitHub Pages, Vercel, Netlify, your own server, or just forward
    ```
 
 4. **open a pull request.** the checks run on their own. if they're green, a maintainer merges it
-5. **done.** it goes live a couple minutes after the merge (DNS can take a bit longer to reach everyone)
+5. **done.** a maintainer adds the DNS record in Cloudflare after the merge. it can take a bit to go live
 
 don't wanna mess with PRs? [fill in the form instead](../../issues/new?template=register.yml). it's slower because a maintainer has to approve it first.
 
@@ -75,7 +75,7 @@ edit or delete your file in a new PR. same checks, only you can do it.
 
 ## for maintainers
 
-see [CONTRIBUTING.md](CONTRIBUTING.md#maintainers) for how the deploy works, secrets, and running the sync by hand.
+see [CONTRIBUTING.md](CONTRIBUTING.md#maintainers) for how maintainers add records by hand after a merge.
 
 ---
 
